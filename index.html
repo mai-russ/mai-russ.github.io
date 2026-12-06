@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DANILA RUSS — видеооператор и монтажёр</title>
+<meta name="description" content="Портфолио Данилы: Reels, музыкальные клипы, реклама и репортажи. Съёмка и монтаж.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="DANILA RUSS — видеооператор и монтажёр">
+<meta property="og:description" content="Reels, клипы, реклама, репортажи.">
+<meta property="og:image" content="media/hero.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Знак (используется в заставке и в шапке) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sigil" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M36 12V106M24 28H48M36 54C70 54 70 106 36 106"/>
+      <path d="M84 12V106M72 28H96M84 54C112 54 112 80 84 80L106 106"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Заставка -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="intro__sigil"><use href="#sigil"/></svg>
+  <div class="intro__line"><span></span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a href="#top" class="top__logo" aria-label="На главную"><svg><use href="#sigil"/></svg></a>
+  <nav class="top__nav">
+    <a href="#work" class="pill"><i></i>Работы</a>
+    <a href="#about" class="pill"><i></i>Обо мне</a>
+  </nav>
+  <a href="#contact" class="pill pill--right"><i></i>Связаться</a>
+</header>
+
+<main id="top">
+
+  <!-- Первый экран -->
+  <section class="hero">
+    <video class="hero__video" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <div class="hero__shade"></div>
+    <div class="hero__text">
+      <p class="mono hero__kicker">Съёмка · Монтаж · Цвет</p>
+      <h1 class="hero__name">Danila Russ</h1>
+      <p class="mono hero__role">Видеооператор · Монтажёр</p>
+    </div>
+    <a href="#work" class="hero__down mono">Смотреть работы ↓</a>
+  </section>
+
+  <!-- Работы -->
+  <section class="work" id="work">
+    <div class="work__head">
+      <h2 class="title">Работы</h2>
+      <div class="filters" id="filters" role="tablist"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- Обо мне -->
+  <section class="about" id="about">
+    <h2 class="title">Обо мне</h2>
+    <div class="about__body">
+      <p class="lead">Снимаю и монтирую видео, в котором есть настроение: fashion, Reels, клипы, реклама и события.</p>
+      <p>Четыре года работаю моделью — поэтому знаю, как человек чувствует себя перед камерой, и умею сделать так, чтобы ему было легко. Веду проект от идеи до готового ролика: съёмка, монтаж, цвет, звук.</p>
+      <ul class="mono about__list">
+        <li><span>01</span>Reels и короткие видео для брендов и блогеров</li>
+        <li><span>02</span>Музыкальные клипы</li>
+        <li><span>03</span>Реклама и имиджевые ролики</li>
+        <li><span>04</span>Репортажи с событий</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="contact" id="contact">
+    <svg class="contact__sigil"><use href="#sigil"/></svg>
+    <h2 class="contact__title">Давайте снимем</h2>
+    <div class="contact__links">
+      <!-- ЗАМЕНИТЬ: свой ник в Telegram -->
+      <a class="pill pill--big" href="https://t.me/mai_russ" target="_blank" rel="noopener"><i></i>Telegram</a>
+      <a class="pill pill--big" href="https://www.instagram.com/danila.mairuss/" target="_blank" rel="noopener"><i></i>Instagram</a>
+    </div>
+    <p class="mono contact__foot">© <span id="year"></span> Danila Russ · Видеооператор · Монтажёр</p>
+  </section>
+</main>
+
+<!-- Плеер -->
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Просмотр видео" hidden>
+  <div class="player__bar mono">
+    <span id="playerMeta"></span>
+    <button class="player__close" id="playerClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="player__stage">
+    <button class="player__nav player__nav--prev" id="playerPrev" aria-label="Предыдущее">←</button>
+    <video id="playerVideo" controls playsinline></video>
+    <button class="pill player__sound" id="playerSound" hidden><i></i>Включить звук</button>
+    <button class="player__nav player__nav--next" id="playerNext" aria-label="Следующее">→</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

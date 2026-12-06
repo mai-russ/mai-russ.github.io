@@ -15,23 +15,25 @@ const CATEGORIES = {
    wide: true — карточка на всю ширину (как кинокадр).
    focus — какую часть кадра показывать в карточке по высоте: 0 = верх, 50 = центр, 100 = низ. */
 const WORKS = [
-  { file: "beztormozov", title: "BEZTORMOZOV",           cat: "clip",    v: false },
-  { file: "img-7053",    title: "Студия. Ч/б",           cat: "reels",   v: true  },
-  { file: "img-0273",    title: "Белый шёлк",            cat: "reels",   v: true  },
-  { file: "rockstar",    title: "Маруся Хмелева — rockstar", cat: "clip", v: false },
-  { file: "pt-stk",      title: "PT & STK",              cat: "ads",     v: false },
-  { file: "fact",        title: "FACT",                  cat: "ads",     v: true, focus: 15 },
-  { file: "img-4047",    title: "LO KNIT",               cat: "ads",     v: false, wide: true, focus: 20 },
-  { file: "pt-brand",    title: "PT — бренд одежды",     cat: "reels",   v: true  },
-  { file: "brand-house", title: "BRAND HOUSE. Открытие", cat: "report",  v: false },
-  { file: "wedding-2",   title: "Вдвоём",                cat: "report",  v: false },
-  { file: "rushev",      title: "Rushev",                cat: "reels",   v: true  },
-  { file: "img-5162",    title: "Чёрный бархат",         cat: "reels",   v: true  },
-  { file: "img-0274",    title: "Ротонда",               cat: "reels",   v: true  },
-  { file: "reel-01",     title: "Танцевальное шоу. I",   cat: "reels",   v: true, focus: 20 },
-  { file: "img-4339",    title: "SAINTWAVE. I",          cat: "reels",   v: true, focus: 15 },
-  { file: "img-4337",    title: "SAINTWAVE. II",         cat: "reels",   v: true  },
-  { file: "reel-02",     title: "Танцевальное шоу. II",  cat: "reels",   v: true  },
+  { file: "beztormozov",  title: "DLB — BEZTORMOZOV",     cat: "clip",    v: false },
+  { file: "img-7053",     title: "VORONA THE WHITE. I",   cat: "reels",   v: true  },
+  { file: "img-0273",     title: "VORONA THE WHITE. II",  cat: "reels",   v: true  },
+  { file: "rockstar",     title: "Маруся Хмелева — rockstar", cat: "clip", v: false },
+  { file: "extreme-pool", title: "ЭКСТРИМ. Бассейн",      cat: "ads",     v: false, wide: true },
+  { file: "pt-stk",       title: "PT & STK",              cat: "ads",     v: false },
+  { file: "fact",         title: "FACT",                  cat: "ads",     v: true, focus: 15 },
+  { file: "pt-brand",     title: "PT — бренд одежды",     cat: "reels",   v: true  },
+  { file: "brand-house",  title: "BRAND HOUSE",           cat: "report",  v: false },
+  { file: "img-4047",     title: "LO KNIT",               cat: "ads",     v: false, wide: true, focus: 20 },
+  { file: "wedding-2",    title: "Свадьба",               cat: "report",  v: false },
+  { file: "rushev",       title: "Rushev",                cat: "reels",   v: true  },
+  { file: "extreme-ugmk", title: "ЭКСТРИМ × УГМК",        cat: "ads",     v: false, wide: true },
+  { file: "img-5162",     title: "VORONA THE WHITE. III", cat: "reels",   v: true  },
+  { file: "img-0274",     title: "HIGH FASHION",          cat: "reels",   v: true  },
+  { file: "reel-01",      title: "UNITY DANCE. I",        cat: "reels",   v: true, focus: 20 },
+  { file: "img-4339",     title: "SAINTWAVE. I",          cat: "reels",   v: true, focus: 15 },
+  { file: "img-4337",     title: "SAINTWAVE. II",         cat: "reels",   v: true  },
+  { file: "reel-02",      title: "UNITY DANCE. II",       cat: "reels",   v: true  },
 ];
 
 /* ---------- заставка ---------- */
@@ -45,6 +47,14 @@ const WORKS = [
 })();
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- фон главной: 1080p на компьютере, 720p на телефоне ---------- */
+(function heroVideo() {
+  const v = document.getElementById("heroVideo");
+  const small = matchMedia("(max-width: 900px)").matches || (navigator.connection && navigator.connection.saveData);
+  v.src = small ? v.dataset.sd : v.dataset.hd;
+  v.play().catch(() => {});
+})();
 
 /* ---------- сетка работ ---------- */
 const grid = document.getElementById("grid");

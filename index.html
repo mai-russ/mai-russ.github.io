@@ -3,40 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DANILA RUSS — видеооператор и монтажёр</title>
-<meta name="description" content="Портфолио Данилы: Reels, музыкальные клипы, реклама и репортажи. Съёмка и монтаж.">
+<title>MAI★RUSS — видеооператор и монтажёр</title>
+<meta name="description" content="Портфолио MAI★RUSS: Reels, музыкальные клипы, реклама и репортажи. Съёмка и монтаж.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="DANILA RUSS — видеооператор и монтажёр">
+<meta property="og:title" content="MAI★RUSS — видеооператор и монтажёр">
 <meta property="og:description" content="Reels, клипы, реклама, репортажи.">
 <meta property="og:image" content="media/hero.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Знак (используется в заставке и в шапке) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="sigil" viewBox="0 0 120 120">
-    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
-      <path d="M36 12V106M24 28H48M36 54C70 54 70 106 36 106"/>
-      <path d="M84 12V106M72 28H96M84 54C112 54 112 80 84 80L106 106"/>
-    </g>
-  </symbol>
-</svg>
-
-<!-- Заставка -->
+<!-- Заставка: монограмма MAI★RUSS (media/logo.png, вырезана из «Монограмма/монограма сайт.png») -->
 <div class="intro" id="intro" aria-hidden="true">
-  <svg class="intro__sigil"><use href="#sigil"/></svg>
+  <img class="intro__logo" src="media/logo.png" alt="">
   <div class="intro__line"><span></span></div>
 </div>
 
 <div class="grain" aria-hidden="true"></div>
 
 <header class="top">
-  <a href="#top" class="top__logo" aria-label="На главную"><svg><use href="#sigil"/></svg></a>
+  <a href="#top" class="top__logo" aria-label="На главную"><img src="media/logo.png" alt="MAI RUSS"></a>
   <nav class="top__nav">
     <a href="#work" class="pill"><i></i>Работы</a>
     <a href="#about" class="pill"><i></i>Обо мне</a>
@@ -48,11 +39,12 @@
 
   <!-- Первый экран -->
   <section class="hero">
-    <video class="hero__video" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <video class="hero__video" id="heroVideo" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto"
+      data-hd="media/hero.mp4" data-sd="media/hero-720.mp4"></video>
     <div class="hero__shade"></div>
     <div class="hero__text">
       <p class="mono hero__kicker">Съёмка · Монтаж · Цвет</p>
-      <h1 class="hero__name">Danila Russ</h1>
+      <h1 class="hero__name"><img class="hero__logo" src="media/logo.png" alt="MAI★RUSS"></h1>
       <p class="mono hero__role">Видеооператор · Монтажёр</p>
     </div>
     <a href="#work" class="hero__down mono">Смотреть работы ↓</a>
@@ -84,14 +76,15 @@
 
   <!-- Контакты -->
   <section class="contact" id="contact">
-    <svg class="contact__sigil"><use href="#sigil"/></svg>
-    <h2 class="contact__title">Давайте снимем</h2>
+    <img class="contact__logo" src="media/logo.png" alt="MAI RUSS">
+    <p class="mono contact__kicker">Открыт для новых проектов</p>
+    <h2 class="contact__title">Снимем ваш<br>следующий ролик</h2>
+    <p class="contact__text">Напишите в Telegram: идея, сроки и бюджет. Предложу формат, сниму и смонтирую под ключ.</p>
     <div class="contact__links">
-      <!-- ЗАМЕНИТЬ: свой ник в Telegram -->
-      <a class="pill pill--big" href="https://t.me/mai_russ" target="_blank" rel="noopener"><i></i>Telegram</a>
+      <a class="pill pill--big pill--primary" href="https://t.me/mai_russ" target="_blank" rel="noopener"><i></i>Написать в Telegram →</a>
       <a class="pill pill--big" href="https://www.instagram.com/danila.mairuss/" target="_blank" rel="noopener"><i></i>Instagram</a>
     </div>
-    <p class="mono contact__foot">© <span id="year"></span> Danila Russ · Видеооператор · Монтажёр</p>
+    <p class="mono contact__foot">© <span id="year"></span> MAI★RUSS · Видеооператор · Монтажёр</p>
   </section>
 </main>
 

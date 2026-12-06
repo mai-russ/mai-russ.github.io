@@ -7,6 +7,7 @@
   --radius:14px;
   --serif:"Cormorant Garamond", "Times New Roman", serif;
   --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --display:"Oswald", "Arial Narrow", sans-serif;
   --pad:clamp(16px, 3vw, 40px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,7 +27,7 @@ video,img{display:block;max-width:100%}
 
 /* Заставка */
 .intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .9s ease, visibility .9s}
-.intro__sigil{width:clamp(90px,12vw,150px);height:clamp(90px,12vw,150px);color:var(--ink);opacity:0;animation:sigilIn 1.6s ease forwards;filter:drop-shadow(0 0 18px rgba(232,229,223,.25))}
+.intro__logo{width:clamp(220px,34vw,520px);height:auto;opacity:0;animation:sigilIn 1.6s ease forwards}
 .intro__line{position:absolute;bottom:14vh;width:120px;height:1px;background:var(--line);overflow:hidden}
 .intro__line span{display:block;height:100%;width:100%;background:var(--ink);transform:translateX(-100%);animation:load 1.9s ease forwards}
 .intro.is-done{opacity:0;visibility:hidden}
@@ -36,8 +37,9 @@ video,img{display:block;max-width:100%}
 /* Шапка */
 .top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);pointer-events:none}
 .top > *{pointer-events:auto}
-.top__logo{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.top__logo svg{width:30px;height:30px;color:var(--ink)}
+.top__logo{height:46px;padding:0 14px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s}
+.top__logo:hover{background:rgba(232,229,223,.12)}
+.top__logo img{height:20px;width:auto}
 .top__nav{display:flex;gap:6px;position:absolute;left:50%;transform:translateX(-50%)}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,border-color .3s}
 .pill i{width:7px;height:7px;border-radius:50%;border:1px solid var(--ink);transition:background .3s}
@@ -52,6 +54,7 @@ video,img{display:block;max-width:100%}
 .hero__text{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(70px,12vh,130px);text-align:center}
 .hero__kicker{color:var(--dim);margin-bottom:14px}
 .hero__name{font-weight:400;font-size:clamp(56px,11vw,180px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+.hero__logo{display:block;margin:0 auto;width:clamp(280px,58vw,900px);height:auto;filter:drop-shadow(0 6px 30px rgba(0,0,0,.55))}
 .hero__role{margin-top:18px;color:var(--ink);opacity:.85}
 .hero__down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);transition:color .3s}
 .hero__down:hover{color:var(--ink)}
@@ -97,8 +100,14 @@ video,img{display:block;max-width:100%}
 
 /* Контакты */
 .contact{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px var(--pad) 40px;border-top:1px solid var(--line);position:relative}
-.contact__sigil{width:70px;height:70px;color:var(--ink);opacity:.9;margin-bottom:34px}
-.contact__title{font-weight:400;font-style:italic;font-size:clamp(48px,8vw,120px);line-height:1;margin-bottom:40px}
+.contact__logo{width:clamp(140px,14vw,200px);height:auto;opacity:.9;margin-bottom:34px}
+.contact__kicker{color:var(--dim);margin-bottom:18px}
+.contact__title{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(44px,7.4vw,116px);line-height:.94;letter-spacing:-.005em;margin-bottom:26px}
+.contact__text{max-width:520px;color:#c9c6c0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;margin-bottom:36px}
+.pill--primary{background:var(--ink);color:#000;border-color:var(--ink)}
+.pill--primary i{border-color:#000;background:#000}
+.pill--primary:hover{background:#fff;border-color:#fff}
+.pill--primary:hover i{background:#000;border-color:#000}
 .contact__links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .pill--big{padding:14px 22px;font-size:12px}
 .contact__foot{position:absolute;bottom:24px;color:var(--dim)}
